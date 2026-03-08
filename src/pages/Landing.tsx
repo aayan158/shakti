@@ -191,7 +191,7 @@ const Landing = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1.6, ease: cubicEase }}
             >
-              The professional platform connecting coaches and trainees. Track performance, deliver feedback, and build stronger athletes — all in one place.
+              The professional platform connecting coaches and athletes. Track performance, deliver feedback, and build stronger athletes — all in one place.
             </motion.p>
 
             {/* Buttons */}

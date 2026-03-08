@@ -13,7 +13,7 @@ const CoachDashboard = () => {
   return (
     <PageWrapper title="Coach Dashboard" subtitle="Welcome back, Coach">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <StatCard label="Total Trainees" value={6} icon={<Users className="h-5 w-5" />} trend="+2 this month" delay={0} />
+        <StatCard label="Total Athletes" value={6} icon={<Users className="h-5 w-5" />} trend="+2 this month" delay={0} />
         <StatCard label="Active Sessions" value={12} icon={<Calendar className="h-5 w-5" />} trend="3 today" delay={0.1} />
         <StatCard label="Feedback Sent" value={28} icon={<MessageSquare className="h-5 w-5" />} trend="+5 this week" delay={0.2} />
         <StatCard label="Avg. Progress" value="76%" icon={<TrendingUp className="h-5 w-5" />} trend="+4% vs last month" delay={0.3} />
@@ -48,7 +48,7 @@ const CoachDashboard = () => {
             </h2>
             <div className="space-y-3">
               <Button className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground" onClick={() => navigate("/coach/trainees")}>
-                View Trainees
+                View Athletes
               </Button>
               <Button className="w-full btn-text bg-muted hover:bg-muted/80 text-foreground" onClick={() => navigate("/coach/feedback")}>
                 Send Feedback

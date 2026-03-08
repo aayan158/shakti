@@ -36,7 +36,7 @@ const CoachSettings = () => {
             <Bell className="h-4 w-4 text-primary" /> Notifications
           </h3>
           <div className="space-y-3">
-            {["New trainee signup", "Session completed", "Video uploaded", "Feedback response"].map((n) => (
+            {["New athlete signup", "Session completed", "Video uploaded", "Feedback response"].map((n) => (
               <label key={n} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
                 <span className="text-sm text-foreground">{n}</span>
                 <input type="checkbox" defaultChecked className="accent-primary" />

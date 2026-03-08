@@ -19,17 +19,17 @@ const Feedback = () => {
   };
 
   return (
-    <PageWrapper title="Feedback" subtitle="Send and manage trainee feedback">
+    <PageWrapper title="Feedback" subtitle="Send and manage athlete feedback">
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Send Feedback */}
         <GlassCard>
           <h3 className="font-heading font-semibold text-foreground mb-4">Send Feedback</h3>
           <div className="space-y-4">
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Trainee</label>
+              <label className="text-xs text-muted-foreground mb-1 block">Athlete</label>
               <select value={trainee} onChange={(e) => setTrainee(e.target.value)}
                 className="w-full bg-muted border border-border rounded-lg p-2.5 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary">
-                <option value="">Select trainee</option>
+                <option value="">Select athlete</option>
                 {mockTrainees.map((t) => <option key={t.id} value={t.name}>{t.name}</option>)}
               </select>
             </div>

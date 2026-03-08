@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth, UserRole } from "@/context/AuthContext";
-import { Mail, Lock, User, Eye, EyeOff, Dumbbell } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, Dumbbell, ClipboardList } from "lucide-react";
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,19 +48,22 @@ const Signup = () => {
 
         {/* Role Selection */}
         <div className="grid grid-cols-2 gap-3 mb-6">
-          {(["coach", "trainee"] as UserRole[]).map((r) => (
+          {([
+            { value: "coach" as UserRole, label: "Coach", Icon: ClipboardList },
+            { value: "trainee" as UserRole, label: "Athlete", Icon: Dumbbell },
+          ]).map(({ value, label, Icon }) => (
             <button
-              key={r}
+              key={value}
               type="button"
-              onClick={() => setRole(r)}
+              onClick={() => setRole(value)}
               className={`p-4 rounded-lg border text-center transition-all duration-200 ${
-                role === r
+                role === value
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border bg-muted text-muted-foreground hover:border-primary/50"
               }`}
             >
-              <Dumbbell className={`h-6 w-6 mx-auto mb-2 ${role === r ? "text-primary" : "text-muted-foreground"}`} />
-              <span className="font-heading font-semibold text-sm capitalize">{r}</span>
+              <Icon className={`h-6 w-6 mx-auto mb-2 ${role === value ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="font-heading font-semibold text-sm">{label}</span>
             </button>
           ))}
         </div>

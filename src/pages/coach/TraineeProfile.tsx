@@ -15,7 +15,7 @@ const TraineeProfile = () => {
   return (
     <PageWrapper title={trainee.name} subtitle={trainee.program}>
       <Button variant="ghost" className="text-muted-foreground hover:text-foreground -mt-2" onClick={() => navigate("/coach/trainees")}>
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Trainees
+        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Athletes
       </Button>
 
       <div className="grid lg:grid-cols-3 gap-5">
@@ -100,7 +100,7 @@ const TraineeProfile = () => {
         <h3 className="font-heading font-semibold text-foreground mb-3">Coach Notes</h3>
         <textarea
           className="w-full bg-muted border border-border rounded-lg p-3 text-foreground text-sm placeholder:text-muted-foreground resize-none h-24 focus:outline-none focus:ring-1 focus:ring-primary"
-          placeholder="Add notes about this trainee..."
+          placeholder="Add notes about this athlete..."
         />
       </GlassCard>
     </PageWrapper>
