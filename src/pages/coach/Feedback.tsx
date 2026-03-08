@@ -19,7 +19,7 @@ const Feedback = () => {
   };
 
   return (
-    <PageWrapper title="Feedback" subtitle="Send and manage trainee feedback">
+    <PageWrapper title="Feedback" subtitle="Send and manage athlete feedback">
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Send Feedback */}
         <GlassCard>
