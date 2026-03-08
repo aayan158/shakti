@@ -48,7 +48,7 @@ const CoachDashboard = () => {
             </h2>
             <div className="space-y-3">
               <Button className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground" onClick={() => navigate("/coach/trainees")}>
-                View Trainees
+                View Athletes
               </Button>
               <Button className="w-full btn-text bg-muted hover:bg-muted/80 text-foreground" onClick={() => navigate("/coach/feedback")}>
                 Send Feedback

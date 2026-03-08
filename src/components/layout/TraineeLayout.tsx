@@ -66,7 +66,7 @@ const TraineeLayout = () => {
             <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent text-xs font-bold">
               {user?.name?.charAt(0) || "T"}
             </div>
-            <span className="text-sm text-foreground font-medium">{user?.name || "Trainee"}</span>
+            <span className="text-sm text-foreground font-medium">{user?.name || "Athlete"}</span>
           </div>
         </header>
         <main className="min-h-[calc(100vh-4rem)]"><Outlet /></main>

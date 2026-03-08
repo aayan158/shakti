@@ -8,7 +8,7 @@ import { useState } from "react";
 
 const navItems = [
   { title: "Dashboard", path: "/coach", icon: LayoutDashboard },
-  { title: "Trainees", path: "/coach/trainees", icon: Users },
+  { title: "Athletes", path: "/coach/trainees", icon: Users },
   { title: "Sessions", path: "/coach/sessions", icon: Calendar },
   { title: "Feedback", path: "/coach/feedback", icon: MessageSquare },
   { title: "Recordings", path: "/coach/recordings", icon: Mic },

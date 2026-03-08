@@ -14,10 +14,10 @@ const Trainees = () => {
   const filtered = mockTrainees.filter((t) => t.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <PageWrapper title="Trainees" subtitle="Manage your athlete roster">
+    <PageWrapper title="Athletes" subtitle="Manage your athlete roster">
       <div className="relative max-w-md">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search trainees..." value={search} onChange={(e) => setSearch(e.target.value)}
+        <Input placeholder="Search athletes..." value={search} onChange={(e) => setSearch(e.target.value)}
           className="pl-10 bg-muted border-border text-foreground placeholder:text-muted-foreground" />
       </div>
 
