@@ -4,6 +4,8 @@ import { Dumbbell, Users, TrendingUp, ChevronRight, Zap, Target, BarChart3 } fro
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
 
+const cubicEase: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
+
 const stagger = {
   hidden: {},
   visible: {
@@ -15,7 +17,7 @@ const fadeUp = {
   hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
   visible: {
     opacity: 1, y: 0, filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.7, ease: cubicEase },
   },
 };
 
@@ -23,7 +25,7 @@ const letterPull = {
   hidden: { opacity: 0, y: 60, rotateX: 40 },
   visible: {
     opacity: 1, y: 0, rotateX: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.6, ease: cubicEase },
   },
 };
 
