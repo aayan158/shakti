@@ -97,11 +97,8 @@ const UploadVideo = () => {
               <div className="space-y-4">
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">Exercise *</label>
-                  <select value={exercise} onChange={(e) => setExercise(e.target.value)}
-                    className="w-full bg-muted border border-border rounded-lg p-2.5 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary">
-                    <option value="">Select exercise</option>
-                    {exerciseOptions.map((ex) => <option key={ex} value={ex}>{ex}</option>)}
-                  </select>
+                  <Input placeholder="e.g., Squat, Deadlift, Bench Press" value={exercise} onChange={(e) => setExercise(e.target.value)}
+                    className="bg-muted border-border text-foreground placeholder:text-muted-foreground" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
