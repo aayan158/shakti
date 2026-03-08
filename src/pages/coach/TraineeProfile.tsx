@@ -15,7 +15,7 @@ const TraineeProfile = () => {
   return (
     <PageWrapper title={trainee.name} subtitle={trainee.program}>
       <Button variant="ghost" className="text-muted-foreground hover:text-foreground -mt-2" onClick={() => navigate("/coach/trainees")}>
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Trainees
+        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Athletes
       </Button>
 
       <div className="grid lg:grid-cols-3 gap-5">
