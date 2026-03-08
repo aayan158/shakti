@@ -3,17 +3,16 @@ import PageWrapper from "@/components/PageWrapper";
 import GlassCard from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { mockFeedback, mockTrainees, feedbackCategories } from "@/data/mockData";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
 
 const Feedback = () => {
-  const [trainee, setTrainee] = useState("");
+  const [athlete, setAthlete] = useState("");
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState("");
 
   const handleSend = () => {
-    if (!trainee || !category || !message) { toast.error("Please fill all fields"); return; }
+    if (!athlete || !category || !message) { toast.error("Please fill all fields"); return; }
     toast.success("Feedback sent successfully!");
     setMessage("");
   };
@@ -21,24 +20,20 @@ const Feedback = () => {
   return (
     <PageWrapper title="Feedback" subtitle="Send and manage athlete feedback">
       <div className="grid lg:grid-cols-2 gap-6">
-        {/* Send Feedback */}
         <GlassCard>
           <h3 className="font-heading font-semibold text-foreground mb-4">Send Feedback</h3>
           <div className="space-y-4">
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">Athlete</label>
-              <select value={trainee} onChange={(e) => setTrainee(e.target.value)}
-                className="w-full bg-muted border border-border rounded-lg p-2.5 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary">
-                <option value="">Select athlete</option>
-                {mockTrainees.map((t) => <option key={t.id} value={t.name}>{t.name}</option>)}
-              </select>
+              <Input placeholder="Enter athlete name" value={athlete} onChange={(e) => setAthlete(e.target.value)}
+                className="bg-muted border-border text-foreground placeholder:text-muted-foreground" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">Category</label>
               <select value={category} onChange={(e) => setCategory(e.target.value)}
                 className="w-full bg-muted border border-border rounded-lg p-2.5 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary">
                 <option value="">Select category</option>
-                {feedbackCategories.map((c) => <option key={c} value={c}>{c}</option>)}
+                {["Technique", "Motivation", "Correction", "Praise"].map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
@@ -57,23 +52,10 @@ const Feedback = () => {
           </div>
         </GlassCard>
 
-        {/* History */}
         <GlassCard>
           <h3 className="font-heading font-semibold text-foreground mb-4">Feedback History</h3>
-          <div className="space-y-3">
-            {mockFeedback.map((f) => (
-              <div key={f.id} className="p-3 rounded-lg bg-muted/30">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{f.category}</span>
-                    <span className="text-xs text-muted-foreground">{f.trainee}</span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{f.timestamp}</span>
-                </div>
-                <p className="text-xs text-muted-foreground mb-1">{f.session}</p>
-                <p className="text-sm text-foreground">{f.message}</p>
-              </div>
-            ))}
+          <div className="py-8 text-center">
+            <p className="text-sm text-muted-foreground">No feedback sent yet.</p>
           </div>
         </GlassCard>
       </div>
