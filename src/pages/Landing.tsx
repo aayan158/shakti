@@ -140,7 +140,7 @@ const Landing = () => {
           />
         </motion.div>
 
-
+        <motion.div
           className="container mx-auto text-center relative z-10"
           style={{ y: heroY, opacity: heroOpacity }}
         >
