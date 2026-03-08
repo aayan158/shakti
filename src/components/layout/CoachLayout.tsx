@@ -1,0 +1,87 @@
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import {
+  LayoutDashboard, Users, Calendar, MessageSquare, Mic, Bot, Settings, LogOut, Dumbbell, Menu,
+} from "lucide-react";
+import { useState } from "react";
+
+const navItems = [
+  { title: "Dashboard", path: "/coach", icon: LayoutDashboard },
+  { title: "Trainees", path: "/coach/trainees", icon: Users },
+  { title: "Sessions", path: "/coach/sessions", icon: Calendar },
+  { title: "Feedback", path: "/coach/feedback", icon: MessageSquare },
+  { title: "Recordings", path: "/coach/recordings", icon: Mic },
+  { title: "AI Assistant", path: "/coach/ai-assistant", icon: Bot },
+  { title: "Settings", path: "/coach/settings", icon: Settings },
+];
+
+const CoachLayout = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const handleLogout = () => { logout(); navigate("/"); };
+
+  return (
+    <div className="flex min-h-screen bg-background">
+      {/* Sidebar */}
+      <aside className={`${sidebarOpen ? "w-64" : "w-16"} transition-all duration-300 border-r border-border bg-sidebar flex flex-col fixed h-full z-40`}>
+        <div className="p-4 flex items-center gap-3 border-b border-border h-16">
+          <Dumbbell className="h-6 w-6 text-primary shrink-0" />
+          {sidebarOpen && <span className="font-heading font-bold text-foreground">Shakti</span>}
+        </div>
+
+        <nav className="flex-1 py-4 px-2 space-y-1">
+          {navItems.map((item) => {
+            const active = location.pathname === item.path;
+            return (
+              <button
+                key={item.path}
+                onClick={() => navigate(item.path)}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 ${
+                  active
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                }`}
+              >
+                <item.icon className="h-5 w-5 shrink-0" />
+                {sidebarOpen && <span>{item.title}</span>}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="p-3 border-t border-border">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+          >
+            <LogOut className="h-5 w-5 shrink-0" />
+            {sidebarOpen && <span>Logout</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main */}
+      <div className={`flex-1 ${sidebarOpen ? "ml-64" : "ml-16"} transition-all duration-300`}>
+        <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-background/80 backdrop-blur-xl sticky top-0 z-30">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-muted-foreground hover:text-foreground">
+            <Menu className="h-5 w-5" />
+          </button>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs font-bold">
+              {user?.name?.charAt(0) || "C"}
+            </div>
+            {sidebarOpen && <span className="text-sm text-foreground font-medium">{user?.name || "Coach"}</span>}
+          </div>
+        </header>
+        <main className="min-h-[calc(100vh-4rem)]">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default CoachLayout;
