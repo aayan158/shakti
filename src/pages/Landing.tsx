@@ -4,6 +4,7 @@ import { Users, TrendingUp, ChevronRight, Zap, Target, BarChart3, Dumbbell } fro
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
+import logoSrc from "@/assets/shakti-logo.png";
 
 const cubicEase: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
 
