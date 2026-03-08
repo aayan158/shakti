@@ -3,7 +3,7 @@ import PageWrapper from "@/components/PageWrapper";
 import GlassCard from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { exerciseOptions } from "@/data/mockData";
+
 import { Upload, CheckCircle, CloudUpload } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
