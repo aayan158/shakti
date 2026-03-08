@@ -1,4 +1,4 @@
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import {
   LayoutDashboard, Users, Calendar, MessageSquare, Mic, Bot, Settings, LogOut, Menu,
@@ -17,54 +17,46 @@ const navItems = [
 ];
 
 const CoachLayout = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, isAuthenticated, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  const handleLogout = () => { logout(); navigate("/"); };
+  if (loading) return <div className="min-h-screen flex items-center justify-center bg-background"><span className="text-muted-foreground">Loading...</span></div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (user?.role !== "coach") return <Navigate to="/trainee" replace />;
+
+  const handleLogout = async () => { await logout(); navigate("/"); };
 
   return (
     <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
       <aside className={`${sidebarOpen ? "w-64" : "w-16"} transition-all duration-300 border-r border-border bg-sidebar flex flex-col fixed h-full z-40`}>
         <div className="p-4 flex items-center gap-3 border-b border-border h-16">
           <ShaktiLogo size={28} />
           {sidebarOpen && <span className="font-heading font-bold text-foreground">Shakti</span>}
         </div>
-
         <nav className="flex-1 py-4 px-2 space-y-1">
           {navItems.map((item) => {
             const active = location.pathname === item.path;
             return (
-              <button
-                key={item.path}
-                onClick={() => navigate(item.path)}
+              <button key={item.path} onClick={() => navigate(item.path)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 ${
-                  active
-                    ? "bg-primary/10 text-primary font-medium"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                }`}
-              >
+                  active ? "bg-primary/10 text-primary font-medium" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                }`}>
                 <item.icon className="h-5 w-5 shrink-0" />
                 {sidebarOpen && <span>{item.title}</span>}
               </button>
             );
           })}
         </nav>
-
         <div className="p-3 border-t border-border">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
-          >
+          <button onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive transition-colors">
             <LogOut className="h-5 w-5 shrink-0" />
             {sidebarOpen && <span>Logout</span>}
           </button>
         </div>
       </aside>
-
-      {/* Main */}
       <div className={`flex-1 ${sidebarOpen ? "ml-64" : "ml-16"} transition-all duration-300`}>
         <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-background/80 backdrop-blur-xl sticky top-0 z-30">
           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-muted-foreground hover:text-foreground">
@@ -77,9 +69,7 @@ const CoachLayout = () => {
             {sidebarOpen && <span className="text-sm text-foreground font-medium">{user?.name || "Coach"}</span>}
           </div>
         </header>
-        <main className="min-h-[calc(100vh-4rem)]">
-          <Outlet />
-        </main>
+        <main className="min-h-[calc(100vh-4rem)]"><Outlet /></main>
       </div>
     </div>
   );

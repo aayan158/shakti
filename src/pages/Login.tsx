@@ -6,19 +6,25 @@ import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    login(email, password);
-    if (email.includes("coach")) navigate("/coach");
-    else navigate("/trainee");
+    setSubmitting(true);
+    const { error } = await login(email, password);
+    setSubmitting(false);
+    if (error) {
+      toast.error(error);
+    }
+    // Navigation is handled by auth state change in layouts
   };
 
   return (
@@ -51,17 +57,14 @@ const Login = () => {
               {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
-          <Button type="submit" className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground h-11">
-            Sign In
+          <Button type="submit" disabled={submitting} className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground h-11">
+            {submitting ? "Signing in..." : "Sign In"}
           </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground mt-6">
           Don't have an account?{" "}
           <Link to="/signup" className="text-primary hover:underline font-medium">Sign Up</Link>
-        </p>
-        <p className="text-center text-xs text-muted-foreground mt-3">
-          Tip: Use "coach@" in email for Coach portal, anything else for Trainee.
         </p>
       </motion.div>
     </div>

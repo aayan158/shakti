@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { Mail, Lock, User, Eye, EyeOff, Dumbbell } from "lucide-react";
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -13,14 +14,20 @@ const Signup = () => {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<UserRole | null>(null);
   const [showPass, setShowPass] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const { signup } = useAuth();
-  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!role) return;
-    signup(name, email, password, role);
-    navigate(role === "coach" ? "/coach" : "/trainee");
+    setSubmitting(true);
+    const { error } = await signup(name, email, password, role);
+    setSubmitting(false);
+    if (error) {
+      toast.error(error);
+    } else {
+      toast.success("Account created! Check your email to confirm, then log in.");
+    }
   };
 
   return (
@@ -71,14 +78,14 @@ const Signup = () => {
           </div>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Password" type={showPass ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)}
-              className="pl-10 pr-10 bg-muted border-border text-foreground placeholder:text-muted-foreground h-11" required />
+            <Input placeholder="Password (min 6 chars)" type={showPass ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)}
+              className="pl-10 pr-10 bg-muted border-border text-foreground placeholder:text-muted-foreground h-11" required minLength={6} />
             <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
               {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
-          <Button type="submit" disabled={!role} className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground h-11 disabled:opacity-50">
-            Create Account
+          <Button type="submit" disabled={!role || submitting} className="w-full btn-text bg-primary hover:bg-primary/90 text-primary-foreground h-11 disabled:opacity-50">
+            {submitting ? "Creating..." : "Create Account"}
           </Button>
         </form>
 
