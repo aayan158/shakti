@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Dumbbell, Users, TrendingUp, ChevronRight, Zap, Target, BarChart3 } from "lucide-react";
+import { Users, TrendingUp, ChevronRight, Zap, Target, BarChart3, Dumbbell } from "lucide-react";
+import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
 
@@ -68,7 +69,7 @@ const Landing = () => {
               animate={{ rotate: [0, -10, 10, 0] }}
               transition={{ duration: 1.5, delay: 1, ease: "easeInOut" }}
             >
-              <Dumbbell className="h-7 w-7 text-primary" />
+              <ShaktiLogo size={32} />
             </motion.div>
             <span className="font-heading font-bold text-xl text-foreground">Shakti</span>
           </motion.div>
@@ -355,7 +356,7 @@ const Landing = () => {
       <footer className="border-t border-border py-10 px-6">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Dumbbell className="h-5 w-5 text-primary" />
+            <ShaktiLogo size={22} />
             <span className="font-heading font-bold text-foreground">Shakti</span>
           </div>
           <p className="text-muted-foreground text-sm">© 2026 Shakti. All rights reserved.</p>
