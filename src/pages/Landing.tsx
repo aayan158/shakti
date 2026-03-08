@@ -128,7 +128,19 @@ const Landing = () => {
           }}
         />
 
+        {/* Hammer smash background */}
         <motion.div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"
+          style={{ y: hammerY, rotate: hammerRotate, scale: hammerScale, opacity: hammerOpacity }}
+        >
+          <img
+            src={logoSrc}
+            alt=""
+            className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain drop-shadow-[0_0_80px_hsl(25,100%,50%,0.3)]"
+          />
+        </motion.div>
+
+
           className="container mx-auto text-center relative z-10"
           style={{ y: heroY, opacity: heroOpacity }}
         >
