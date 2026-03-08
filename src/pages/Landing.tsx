@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Dumbbell, Users, TrendingUp, ChevronRight, Zap, Target, BarChart3 } from "lucide-react";
+import { Users, TrendingUp, ChevronRight, Zap, Target, BarChart3, Dumbbell } from "lucide-react";
+import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
 
