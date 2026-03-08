@@ -8,29 +8,6 @@ import logoSrc from "@/assets/shakti-logo.png";
 
 const cubicEase: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
 
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.6 },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
-  visible: {
-    opacity: 1, y: 0, filter: "blur(0px)",
-    transition: { duration: 0.7, ease: cubicEase },
-  },
-};
-
-const letterPull = {
-  hidden: { opacity: 0, y: 60, rotateX: 40 },
-  visible: {
-    opacity: 1, y: 0, rotateX: 0,
-    transition: { duration: 0.6, ease: cubicEase },
-  },
-};
-
 const navReveal = {
   hidden: { opacity: 0, y: -20 },
   visible: {
@@ -47,26 +24,15 @@ const glowPulse = {
   },
 };
 
-const line1 = "Train Smarter.";
-const line2 = "Lift Better.";
-
 const Landing = () => {
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
-  const pageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  // Hammer smash: tracks full page scroll
-  const { scrollYProgress: pageScrollProgress } = useScroll();
-  const hammerY = useTransform(pageScrollProgress, [0, 0.15, 0.25], [-120, 0, 60]);
-  const hammerRotate = useTransform(pageScrollProgress, [0, 0.15, 0.25], [-45, 0, 15]);
-  const hammerScale = useTransform(pageScrollProgress, [0, 0.15, 0.25], [0.6, 1.2, 1]);
-  const hammerOpacity = useTransform(pageScrollProgress, [0, 0.05, 0.2, 0.4], [0, 0.15, 0.12, 0]);
-
   return (
-    <div ref={pageRef} className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Nav */}
       <motion.nav
         className="fixed top-0 w-full z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
@@ -128,25 +94,54 @@ const Landing = () => {
           }}
         />
 
-        {/* Hammer smash background */}
+        {/* Hammer smash animation - swings down horizontally */}
         <motion.div
           className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"
-          style={{ y: hammerY, rotate: hammerRotate, scale: hammerScale, opacity: hammerOpacity }}
+          initial={{ y: "-100vh", rotate: -90 }}
+          animate={{ y: 0, rotate: 0 }}
+          transition={{
+            y: { duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] },
+            rotate: { duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] },
+          }}
         >
-          <img
+          <motion.img
             src={logoSrc}
             alt=""
-            className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain drop-shadow-[0_0_80px_hsl(25,100%,50%,0.3)]"
+            className="w-[300px] h-[300px] md:w-[450px] md:h-[450px] object-contain"
+            initial={{ opacity: 0.25 }}
+            animate={{ opacity: 0.1 }}
+            transition={{ duration: 0.5, delay: 1.3 }}
+            style={{
+              filter: "drop-shadow(0 0 80px hsl(25 100% 50% / 0.4))",
+            }}
+          />
+          {/* Impact shockwave */}
+          <motion.div
+            className="absolute w-[600px] h-[600px] md:w-[900px] md:h-[900px] rounded-full border border-primary/20"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: [0, 1.5], opacity: [0.4, 0] }}
+            transition={{ duration: 0.8, delay: 1.1, ease: "easeOut" }}
+          />
+          <motion.div
+            className="absolute w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full border border-primary/30"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: [0, 1.2], opacity: [0.5, 0] }}
+            transition={{ duration: 0.6, delay: 1.15, ease: "easeOut" }}
           />
         </motion.div>
 
+        {/* Hero text - appears after hammer lands */}
         <motion.div
           className="container mx-auto text-center relative z-10"
           style={{ y: heroY, opacity: heroOpacity }}
         >
-          <motion.div variants={stagger} initial="hidden" animate="visible">
+          <div>
             {/* Badge */}
-            <motion.div variants={fadeUp}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.4, ease: cubicEase }}
+            >
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs btn-text text-accent mb-8">
                 <motion.span
                   animate={{ scale: [1, 1.3, 1] }}
@@ -158,41 +153,27 @@ const Landing = () => {
               </span>
             </motion.div>
 
-            {/* Heading line 1 - letter by letter */}
-            <motion.h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-extrabold text-foreground leading-tight mb-2"
-              style={{ perspective: "600px" }}
+            {/* Heading - text smashes in from sides */}
+            <motion.h1
+              className="text-5xl md:text-7xl lg:text-8xl font-heading font-extrabold text-foreground leading-tight mb-2"
             >
-              <span className="inline-flex overflow-hidden">
-                {line1.split("").map((char, i) => (
-                  <motion.span
-                    key={`l1-${i}`}
-                    variants={letterPull}
-                    className="inline-block"
-                    style={{ display: char === " " ? "inline" : "inline-block" }}
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
-              </span>
+              <motion.span
+                className="inline-block"
+                initial={{ opacity: 0, x: -100, filter: "blur(12px)" }}
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.6, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Train Smarter.
+              </motion.span>
               <br />
-              <span className="inline-flex overflow-hidden">
-                {line2.split("").map((char, i) => (
-                  <motion.span
-                    key={`l2-${i}`}
-                    variants={{
-                      hidden: { opacity: 0, y: 60, rotateX: 40 },
-                      visible: {
-                        opacity: 1, y: 0, rotateX: 0,
-                        transition: { duration: 0.6, delay: 0.08, ease: cubicEase },
-                      },
-                    }}
-                    className="inline-block gradient-text"
-                    style={{ display: char === " " ? "inline" : "inline-block" }}
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
-              </span>
+              <motion.span
+                className="inline-block gradient-text"
+                initial={{ opacity: 0, x: 100, filter: "blur(12px)" }}
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.6, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Lift Better.
+              </motion.span>
             </motion.h1>
 
             {/* Animated underline */}
@@ -200,19 +181,26 @@ const Landing = () => {
               className="h-1 bg-gradient-to-r from-primary via-accent to-primary rounded-full mx-auto mb-8"
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: "180px", opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1.4, ease: "easeOut" }}
+              transition={{ duration: 0.8, delay: 1.8, ease: "easeOut" }}
             />
 
             {/* Subtitle */}
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-              variants={fadeUp}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.6, ease: cubicEase }}
             >
               The professional platform connecting coaches and trainees. Track performance, deliver feedback, and build stronger athletes — all in one place.
             </motion.p>
 
             {/* Buttons */}
-            <motion.div className="flex flex-col sm:flex-row gap-4 justify-center" variants={fadeUp}>
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.8, ease: cubicEase }}
+            >
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
                 <Button size="lg" className="btn-text bg-primary hover:bg-primary/90 text-primary-foreground glow-blue px-8 h-12" onClick={() => navigate("/signup")}>
                   Start Free <ChevronRight className="ml-2 h-4 w-4" />
@@ -230,7 +218,7 @@ const Landing = () => {
               className="mt-16"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2 }}
+              transition={{ delay: 2.2 }}
             >
               <motion.div
                 className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 mx-auto flex justify-center"
@@ -244,7 +232,7 @@ const Landing = () => {
                 />
               </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </motion.div>
       </section>
 
