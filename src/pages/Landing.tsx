@@ -69,7 +69,7 @@ const Landing = () => {
               animate={{ rotate: [0, -10, 10, 0] }}
               transition={{ duration: 1.5, delay: 1, ease: "easeInOut" }}
             >
-              <Dumbbell className="h-7 w-7 text-primary" />
+              <ShaktiLogo size={32} />
             </motion.div>
             <span className="font-heading font-bold text-xl text-foreground">Shakti</span>
           </motion.div>
