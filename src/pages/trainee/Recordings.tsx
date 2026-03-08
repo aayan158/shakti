@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Video, Upload, CloudUpload, Loader2, FileText,
-  ChevronDown, ChevronUp, Clock, Plus, X,
+  ChevronDown, ChevronUp, Clock, Plus, X, Trash2,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -62,6 +62,18 @@ const TraineeRecordings = () => {
     setDragOver(false);
     if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
   }, []);
+
+  const handleDelete = async (r: Recording) => {
+    if (!confirm(`Delete "${r.title}"? This cannot be undone.`)) return;
+    if (r.file_path) {
+      await supabase.storage.from("videos").remove([r.file_path]);
+    }
+    const { error } = await supabase.from("recordings").delete().eq("id", r.id);
+    if (error) { toast.error("Failed to delete recording."); return; }
+    toast.success("Recording deleted.");
+    setRecordings((prev) => prev.filter((rec) => rec.id !== r.id));
+    if (expandedId === r.id) setExpandedId(null);
+  };
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -235,6 +247,12 @@ const TraineeRecordings = () => {
                 {expandedId === r.id
                   ? <ChevronUp className="h-4 w-4 text-muted-foreground shrink-0" />
                   : <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />}
+                <button
+                  onClick={(e) => { e.stopPropagation(); handleDelete(r); }}
+                  className="text-muted-foreground/40 hover:text-destructive transition-colors shrink-0 ml-1"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
               </button>
 
               {expandedId === r.id && (

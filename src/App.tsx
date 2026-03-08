@@ -28,6 +28,7 @@ import TraineeFeedback from "./pages/trainee/Feedback";
 import TraineeRecordings from "./pages/trainee/Recordings";
 import AICoach from "./pages/trainee/AICoach";
 import TraineeSettings from "./pages/trainee/Settings";
+import TraineeTracker from "./pages/trainee/Tracker";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +63,7 @@ const App = () => (
               <Route path="upload" element={<UploadVideo />} />
               <Route path="feedback" element={<TraineeFeedback />} />
               <Route path="recordings" element={<TraineeRecordings />} />
+              <Route path="tracker" element={<TraineeTracker />} />
               <Route path="ai-coach" element={<AICoach />} />
               <Route path="settings" element={<TraineeSettings />} />
             </Route>
