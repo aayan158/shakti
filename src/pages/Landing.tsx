@@ -4,6 +4,7 @@ import { Users, TrendingUp, ChevronRight, Zap, Target, BarChart3, Dumbbell } fro
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
+import logoSrc from "@/assets/shakti-logo.png";
 
 const cubicEase: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
 
@@ -52,12 +53,20 @@ const line2 = "Lift Better.";
 const Landing = () => {
   const navigate = useNavigate();
   const heroRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
+  // Hammer smash: tracks full page scroll
+  const { scrollYProgress: pageScrollProgress } = useScroll();
+  const hammerY = useTransform(pageScrollProgress, [0, 0.15, 0.25], [-120, 0, 60]);
+  const hammerRotate = useTransform(pageScrollProgress, [0, 0.15, 0.25], [-45, 0, 15]);
+  const hammerScale = useTransform(pageScrollProgress, [0, 0.15, 0.25], [0.6, 1.2, 1]);
+  const hammerOpacity = useTransform(pageScrollProgress, [0, 0.05, 0.2, 0.4], [0, 0.15, 0.12, 0]);
+
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div ref={pageRef} className="min-h-screen bg-background overflow-x-hidden">
       {/* Nav */}
       <motion.nav
         className="fixed top-0 w-full z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
@@ -118,6 +127,18 @@ const Landing = () => {
             backgroundSize: "60px 60px",
           }}
         />
+
+        {/* Hammer smash background */}
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"
+          style={{ y: hammerY, rotate: hammerRotate, scale: hammerScale, opacity: hammerOpacity }}
+        >
+          <img
+            src={logoSrc}
+            alt=""
+            className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain drop-shadow-[0_0_80px_hsl(25,100%,50%,0.3)]"
+          />
+        </motion.div>
 
         <motion.div
           className="container mx-auto text-center relative z-10"
