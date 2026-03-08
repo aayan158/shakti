@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth, UserRole } from "@/context/AuthContext";
-import { Mail, Lock, User, Eye, EyeOff, Dumbbell } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, Dumbbell, ClipboardList } from "lucide-react";
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
