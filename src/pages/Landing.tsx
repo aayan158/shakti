@@ -66,7 +66,7 @@ const Landing = () => {
   const hammerOpacity = useTransform(pageScrollProgress, [0, 0.05, 0.2, 0.4], [0, 0.15, 0.12, 0]);
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div ref={pageRef} className="min-h-screen bg-background overflow-x-hidden">
       {/* Nav */}
       <motion.nav
         className="fixed top-0 w-full z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
