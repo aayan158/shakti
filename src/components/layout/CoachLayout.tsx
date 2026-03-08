@@ -1,8 +1,9 @@
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import {
-  LayoutDashboard, Users, Calendar, MessageSquare, Mic, Bot, Settings, LogOut, Dumbbell, Menu,
+  LayoutDashboard, Users, Calendar, MessageSquare, Mic, Bot, Settings, LogOut, Menu,
 } from "lucide-react";
+import ShaktiLogo from "@/components/ShaktiLogo";
 import { useState } from "react";
 
 const navItems = [

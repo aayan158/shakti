@@ -3,6 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import {
   LayoutDashboard, Dumbbell, Upload, MessageSquare, Mic, Bot, Settings, LogOut, Menu,
 } from "lucide-react";
+import ShaktiLogo from "@/components/ShaktiLogo";
 import { useState } from "react";
 
 const navItems = [
