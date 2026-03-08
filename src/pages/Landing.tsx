@@ -356,7 +356,7 @@ const Landing = () => {
       <footer className="border-t border-border py-10 px-6">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Dumbbell className="h-5 w-5 text-primary" />
+            <ShaktiLogo size={22} />
             <span className="font-heading font-bold text-foreground">Shakti</span>
           </div>
           <p className="text-muted-foreground text-sm">© 2026 Shakti. All rights reserved.</p>

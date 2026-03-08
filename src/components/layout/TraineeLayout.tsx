@@ -27,7 +27,7 @@ const TraineeLayout = () => {
     <div className="flex min-h-screen bg-background">
       <aside className={`${sidebarOpen ? "w-64" : "w-16"} transition-all duration-300 border-r border-border bg-sidebar flex flex-col fixed h-full z-40`}>
         <div className="p-4 flex items-center gap-3 border-b border-border h-16">
-          <Dumbbell className="h-6 w-6 text-accent shrink-0" />
+          <ShaktiLogo size={28} />
           {sidebarOpen && <span className="font-heading font-bold text-foreground">Shakti</span>}
         </div>
 

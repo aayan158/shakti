@@ -30,7 +30,7 @@ const Login = () => {
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <Dumbbell className="h-7 w-7 text-primary" />
+            <ShaktiLogo size={32} />
             <span className="font-heading font-bold text-xl text-foreground">Shakti</span>
           </Link>
           <h1 className="text-2xl font-heading font-bold text-foreground">Welcome Back</h1>
