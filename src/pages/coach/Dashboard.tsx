@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Users, Calendar, MessageSquare, TrendingUp, Zap, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -5,16 +6,40 @@ import PageWrapper from "@/components/PageWrapper";
 import StatCard from "@/components/StatCard";
 import GlassCard from "@/components/GlassCard";
 import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 
 const CoachDashboard = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const [athleteCount, setAthleteCount] = useState(0);
+  const [feedbackCount, setFeedbackCount] = useState(0);
+  const [activeSessionCount, setActiveSessionCount] = useState(0);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchStats = async () => {
+      const [{ count: athletes }, { count: feedback }, { count: sessions }] = await Promise.all([
+        supabase.from("coach_trainees").select("*", { count: "exact", head: true }).eq("coach_id", user.id),
+        supabase.from("feedback").select("*", { count: "exact", head: true }).eq("coach_id", user.id),
+        supabase.from("sessions").select("*", { count: "exact", head: true }).eq("coach_id", user.id).eq("status", "scheduled"),
+      ]);
+
+      setAthleteCount(athletes ?? 0);
+      setFeedbackCount(feedback ?? 0);
+      setActiveSessionCount(sessions ?? 0);
+    };
+
+    fetchStats();
+  }, [user]);
 
   return (
     <PageWrapper title="Coach Dashboard" subtitle="Welcome back, Coach">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <StatCard label="Total Athletes" value={0} icon={<Users className="h-5 w-5" />} trend="" delay={0} />
-        <StatCard label="Active Sessions" value={0} icon={<Calendar className="h-5 w-5" />} trend="" delay={0.1} />
-        <StatCard label="Feedback Sent" value={0} icon={<MessageSquare className="h-5 w-5" />} trend="" delay={0.2} />
+        <StatCard label="Total Athletes" value={athleteCount} icon={<Users className="h-5 w-5" />} trend="" delay={0} />
+        <StatCard label="Active Sessions" value={activeSessionCount} icon={<Calendar className="h-5 w-5" />} trend="" delay={0.1} />
+        <StatCard label="Feedback Sent" value={feedbackCount} icon={<MessageSquare className="h-5 w-5" />} trend="" delay={0.2} />
         <StatCard label="Avg. Progress" value="--" icon={<TrendingUp className="h-5 w-5" />} trend="" delay={0.3} />
       </div>
 

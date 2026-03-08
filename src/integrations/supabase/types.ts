@@ -43,8 +43,12 @@ export type Database = {
           category: string
           coach_id: string
           created_at: string
+          form_feedback: string | null
           id: string
+          mental_feedback: string | null
           message: string
+          nutrition_feedback: string | null
+          overall_thoughts: string | null
           session_name: string
           trainee_id: string
         }
@@ -52,8 +56,12 @@ export type Database = {
           category?: string
           coach_id: string
           created_at?: string
+          form_feedback?: string | null
           id?: string
-          message: string
+          mental_feedback?: string | null
+          message?: string
+          nutrition_feedback?: string | null
+          overall_thoughts?: string | null
           session_name?: string
           trainee_id: string
         }
@@ -61,8 +69,12 @@ export type Database = {
           category?: string
           coach_id?: string
           created_at?: string
+          form_feedback?: string | null
           id?: string
+          mental_feedback?: string | null
           message?: string
+          nutrition_feedback?: string | null
+          overall_thoughts?: string | null
           session_name?: string
           trainee_id?: string
         }
@@ -71,6 +83,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          coach_code: string | null
           created_at: string
           email: string
           full_name: string
@@ -79,6 +92,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          coach_code?: string | null
           created_at?: string
           email?: string
           full_name?: string
@@ -87,6 +101,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          coach_code?: string | null
           created_at?: string
           email?: string
           full_name?: string
@@ -100,6 +115,7 @@ export type Database = {
           created_at: string
           duration: string | null
           file_path: string | null
+          for_athlete_id: string | null
           has_transcript: boolean
           id: string
           title: string
@@ -110,6 +126,7 @@ export type Database = {
           created_at?: string
           duration?: string | null
           file_path?: string | null
+          for_athlete_id?: string | null
           has_transcript?: boolean
           id?: string
           title: string
