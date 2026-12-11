@@ -29,6 +29,7 @@ import TraineeRecordings from "./pages/trainee/Recordings";
 import AICoach from "./pages/trainee/AICoach";
 import TraineeSettings from "./pages/trainee/Settings";
 import TraineeTracker from "./pages/trainee/Tracker";
+import TraineeNutrition from "./pages/trainee/Nutrition";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +65,7 @@ const App = () => (
               <Route path="feedback" element={<TraineeFeedback />} />
               <Route path="recordings" element={<TraineeRecordings />} />
               <Route path="tracker" element={<TraineeTracker />} />
+              <Route path="nutrition" element={<TraineeNutrition />} />
               <Route path="ai-coach" element={<AICoach />} />
               <Route path="settings" element={<TraineeSettings />} />
             </Route>

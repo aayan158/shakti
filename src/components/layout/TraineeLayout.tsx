@@ -1,7 +1,7 @@
 import { Outlet, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import {
-  LayoutDashboard, Dumbbell, Upload, MessageSquare, Mic, Bot, Settings, LogOut, Menu, TrendingUp,
+  LayoutDashboard, Dumbbell, Upload, MessageSquare, Mic, Bot, Settings, LogOut, Menu, TrendingUp, Apple,
 } from "lucide-react";
 import ShaktiLogo from "@/components/ShaktiLogo";
 import { useState } from "react";
@@ -13,6 +13,7 @@ const navItems = [
   { title: "Upload Video", path: "/trainee/upload", icon: Upload },
   { title: "Feedback", path: "/trainee/feedback", icon: MessageSquare },
   { title: "Recordings", path: "/trainee/recordings", icon: Mic },
+  { title: "Nutrition", path: "/trainee/nutrition", icon: Apple },
   { title: "AI Coach", path: "/trainee/ai-coach", icon: Bot },
   { title: "Settings", path: "/trainee/settings", icon: Settings },
 ];
