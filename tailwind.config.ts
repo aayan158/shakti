@@ -15,6 +15,8 @@ export default {
     extend: {
       fontFamily: {
         heading: ["Sora", "sans-serif"],
+        display: ["Bebas Neue", "Barlow Condensed", "sans-serif"],
+        condensed: ["Barlow Condensed", "sans-serif"],
         body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },

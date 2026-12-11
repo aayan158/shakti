@@ -1,241 +1,201 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight, Zap } from "lucide-react";
-import ShaktiLogo from "@/components/ShaktiLogo";
-import { Button } from "@/components/ui/button";
-import { useRef } from "react";
 import logoSrc from "@/assets/shakti-logo.png";
-
-const cubicEase: [number, number, number, number] = [0.25, 0.46, 0.45, 0.94];
-
-const navReveal = {
-  hidden: { opacity: 0, y: -20 },
-  visible: {
-    opacity: 1, y: 0,
-    transition: { duration: 0.5, delay: 0.2, ease: "easeOut" as const },
-  },
-};
-
-const glowPulse = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1, scale: 1,
-    transition: { duration: 1.2, delay: 0.3, ease: "easeOut" as const },
-  },
-};
 
 const Landing = () => {
   const navigate = useNavigate();
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
-      {/* Nav */}
+    <div className="h-screen bg-background overflow-hidden relative flex flex-col">
+
+      {/* NAV */}
       <motion.nav
-        className="fixed top-0 w-full z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl"
-        variants={navReveal} initial="hidden" animate="visible"
+        className="relative z-50 border-b border-white/5 bg-background/90 backdrop-blur-xl shrink-0"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
       >
-        <div className="container mx-auto flex items-center justify-between h-16 px-6">
-          <motion.div className="flex items-center gap-2" whileHover={{ scale: 1.05 }}>
-            <motion.div
-              animate={{ rotate: [0, -10, 10, 0] }}
-              transition={{ duration: 1.5, delay: 1, ease: "easeInOut" }}
+        <div className="container mx-auto flex items-center justify-between h-14 px-6">
+          <span className="font-display text-2xl tracking-widest text-foreground">SHAKTI</span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigate("/login")}
+              className="px-4 py-2 text-sm font-condensed font-semibold tracking-wider text-muted-foreground hover:text-foreground transition-colors uppercase"
             >
-              <ShaktiLogo size={32} />
-            </motion.div>
-            <span className="font-heading font-bold text-xl text-foreground">Shakti</span>
-          </motion.div>
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" className="btn-text text-muted-foreground hover:text-foreground" onClick={() => navigate("/login")}>
               Log In
-            </Button>
-            <Button className="btn-text bg-primary hover:bg-primary/90 text-primary-foreground glow-blue" onClick={() => navigate("/signup")}>
+            </button>
+            <motion.button
+              onClick={() => navigate("/signup")}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-5 py-2 text-sm font-condensed font-semibold tracking-wider bg-primary text-primary-foreground uppercase"
+              style={{ clipPath: "polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)" }}
+            >
               Get Started
-            </Button>
+            </motion.button>
           </div>
         </div>
       </motion.nav>
 
-      {/* Hero */}
-      <section ref={heroRef} className="pt-32 pb-24 px-6 relative overflow-hidden min-h-[90vh] flex items-center">
-        {/* Animated background orbs */}
-        <motion.div
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
+      {/* HERO — fills remaining viewport */}
+      <section className="relative flex-1 flex items-center overflow-hidden">
+
+        {/* Grain texture */}
+        <div
+          className="absolute inset-0 opacity-[0.04] pointer-events-none z-[1]"
           style={{
-            background: "radial-gradient(circle, hsl(24 95% 56% / 0.08) 0%, transparent 70%)",
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+            backgroundSize: "128px",
           }}
-          variants={glowPulse} initial="hidden" animate="visible"
-        />
-        <motion.div
-          className="absolute top-2/3 left-1/4 w-[400px] h-[400px] rounded-full"
-          style={{
-            background: "radial-gradient(circle, hsl(160 84% 44% / 0.06) 0%, transparent 70%)",
-          }}
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute top-1/4 right-1/4 w-[300px] h-[300px] rounded-full"
-          style={{
-            background: "radial-gradient(circle, hsl(24 95% 56% / 0.05) 0%, transparent 70%)",
-          }}
-          animate={{ x: [0, -20, 0], y: [0, 30, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Floating grid lines */}
-        <div className="absolute inset-0 opacity-[0.03]"
+        {/* Grid lines */}
+        <div
+          className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage: "linear-gradient(hsl(24 95% 56%) 1px, transparent 1px), linear-gradient(90deg, hsl(24 95% 56%) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
+            backgroundSize: "80px 80px",
+            opacity: 0.025,
           }}
         />
 
-        {/* Hammer smash animation - swings down horizontally */}
+        {/* Accent side lines */}
         <motion.div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"
-          initial={{ y: "-100vh", rotate: -90 }}
-          animate={{ y: 0, rotate: 0 }}
-          transition={{
-            y: { duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] },
-            rotate: { duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] },
-          }}
-        >
+          className="absolute left-0 top-0 h-full w-[3px] origin-top"
+          style={{ background: "linear-gradient(to bottom, transparent 0%, hsl(24 95% 56% / 0.7) 50%, transparent 100%)" }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 1.2, delay: 0.6 }}
+        />
+        <motion.div
+          className="absolute right-0 top-0 h-full w-[3px] origin-top"
+          style={{ background: "linear-gradient(to bottom, transparent 0%, hsl(155 70% 62% / 0.5) 50%, transparent 100%)" }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 1.2, delay: 0.8 }}
+        />
+
+        {/* ── HAMMER SMASH ───────────────────────────────────────────────── */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[2]">
+          {/* Hammer drops from top and slams */}
           <motion.img
             src={logoSrc}
             alt=""
-            className="w-[300px] h-[300px] md:w-[450px] md:h-[450px] object-contain"
-            initial={{ opacity: 0.25 }}
-            animate={{ opacity: 0.1 }}
-            transition={{ duration: 0.5, delay: 1.3 }}
-            style={{
-              filter: "drop-shadow(0 0 80px hsl(25 100% 50% / 0.4))",
+            className="w-[320px] h-[320px] md:w-[480px] md:h-[480px] object-contain select-none"
+            initial={{ y: "-110vh", rotate: -80, opacity: 1 }}
+            animate={{ y: 0, rotate: 0, opacity: 0.09 }}
+            transition={{
+              y: { duration: 0.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
+              rotate: { duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.3, delay: 1.05 },
             }}
+            style={{ filter: "drop-shadow(0 0 80px hsl(155 70% 62% / 0.5))" }}
           />
-          {/* Impact shockwave */}
-          <motion.div
-            className="absolute w-[600px] h-[600px] md:w-[900px] md:h-[900px] rounded-full border border-primary/20"
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: [0, 1.5], opacity: [0.4, 0] }}
-            transition={{ duration: 0.8, delay: 1.1, ease: "easeOut" }}
-          />
-          <motion.div
-            className="absolute w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full border border-primary/30"
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: [0, 1.2], opacity: [0.5, 0] }}
-            transition={{ duration: 0.6, delay: 1.15, ease: "easeOut" }}
-          />
-        </motion.div>
 
-        {/* Hero text - appears after hammer lands */}
-        <motion.div
-          className="container mx-auto text-center relative z-10"
-          style={{ y: heroY, opacity: heroOpacity }}
-        >
-          <div>
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.4, ease: cubicEase }}
-            >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs btn-text text-accent mb-8">
-                <motion.span
-                  animate={{ scale: [1, 1.3, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Zap className="h-3 w-3" />
-                </motion.span>
-                AI-Powered Fitness Coaching
-              </span>
-            </motion.div>
+          {/* Impact flash */}
+          <motion.div
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(circle at 50% 50%, hsl(155 70% 62% / 0.18) 0%, transparent 60%)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: 0.35, delay: 1.05 }}
+          />
 
-            {/* Heading - text smashes in from sides */}
+          {/* Shockwave ring 1 */}
+          <motion.div
+            className="absolute rounded-full"
+            style={{ border: "1px solid hsl(155 70% 62% / 0.4)" }}
+            initial={{ width: 0, height: 0, opacity: 0.7 }}
+            animate={{ width: "90vmin", height: "90vmin", opacity: 0 }}
+            transition={{ duration: 0.75, delay: 1.08, ease: "easeOut" }}
+          />
+          {/* Shockwave ring 2 */}
+          <motion.div
+            className="absolute rounded-full"
+            style={{ border: "1px solid hsl(155 70% 62% / 0.25)" }}
+            initial={{ width: 0, height: 0, opacity: 0.5 }}
+            animate={{ width: "130vmin", height: "130vmin", opacity: 0 }}
+            transition={{ duration: 0.9, delay: 1.12, ease: "easeOut" }}
+          />
+          {/* Shockwave ring 3 */}
+          <motion.div
+            className="absolute rounded-full"
+            style={{ border: "1px solid hsl(155 70% 62% / 0.15)" }}
+            initial={{ width: 0, height: 0, opacity: 0.4 }}
+            animate={{ width: "170vmin", height: "170vmin", opacity: 0 }}
+            transition={{ duration: 1.1, delay: 1.16, ease: "easeOut" }}
+          />
+        </div>
+
+        {/* HERO TEXT — appears after hammer lands */}
+        <div className="container mx-auto px-6 relative z-10">
+
+          {/* Eyebrow */}
+          <motion.p
+            className="font-condensed font-semibold text-sm tracking-[0.35em] text-primary uppercase mb-3"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 1.35 }}
+          >
+            ◆ &nbsp;AI-Powered Fitness Coaching
+          </motion.p>
+
+          {/* Heading */}
+          <div className="overflow-hidden pb-2">
             <motion.h1
-              className="text-5xl md:text-7xl lg:text-8xl font-heading font-extrabold text-foreground leading-tight mb-2"
+              className="font-display text-foreground"
+              style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)", letterSpacing: "0.02em", lineHeight: 1 }}
+              initial={{ y: "110%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.6, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.span
-                className="inline-block"
-                initial={{ opacity: 0, x: -100, filter: "blur(12px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.6, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              >
-                Train Smarter.
-              </motion.span>
-              <br />
-              <motion.span
-                className="inline-block gradient-text"
-                initial={{ opacity: 0, x: 100, filter: "blur(12px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.6, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
-              >
-                Lift Better.
-              </motion.span>
+              TRAIN SMARTER.
             </motion.h1>
-
-            {/* Animated underline */}
-            <motion.div
-              className="h-1 bg-gradient-to-r from-primary via-accent to-primary rounded-full mx-auto mb-8"
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: "180px", opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1.8, ease: "easeOut" }}
-            />
-
-            {/* Subtitle */}
-            <motion.p
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.6, ease: cubicEase }}
-            >
-              The professional platform connecting coaches and athletes. Track performance, deliver feedback, and build stronger athletes — all in one place.
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.8, ease: cubicEase }}
-            >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button size="lg" className="btn-text bg-primary hover:bg-primary/90 text-primary-foreground glow-blue px-8 h-12" onClick={() => navigate("/signup")}>
-                  Start Free <ChevronRight className="ml-2 h-4 w-4" />
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button size="lg" variant="outline" className="btn-text border-border text-foreground hover:bg-muted h-12 px-8" onClick={() => navigate("/login")}>
-                  Log In
-                </Button>
-              </motion.div>
-            </motion.div>
-
-            {/* Scroll indicator */}
-            <motion.div
-              className="mt-16"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.2 }}
-            >
-              <motion.div
-                className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 mx-auto flex justify-center"
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <motion.div
-                  className="w-1.5 h-3 bg-primary rounded-full mt-2"
-                  animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-              </motion.div>
-            </motion.div>
           </div>
-        </motion.div>
-      </section>
+          <div className="overflow-hidden pb-2 mb-7">
+            <motion.h1
+              className="font-display"
+              style={{
+                fontSize: "clamp(3.5rem, 10vw, 9rem)",
+                letterSpacing: "0.02em",
+                lineHeight: 1,
+                WebkitTextStroke: "2px hsl(24 95% 56%)",
+                color: "transparent",
+                filter: "drop-shadow(0 0 18px hsl(24 95% 56% / 0.55))",
+              }}
+              initial={{ y: "110%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.6, delay: 1.38, ease: [0.22, 1, 0.36, 1] }}
+            >
+              LIFT HARDER.
+            </motion.h1>
+          </div>
 
+          {/* CTAs */}
+          <motion.div
+            className="flex flex-wrap items-center gap-4"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.9 }}
+          >
+            <motion.button
+              onClick={() => navigate("/signup")}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="font-condensed font-bold tracking-[0.2em] text-base uppercase px-10 py-4 bg-primary text-primary-foreground"
+              style={{ clipPath: "polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%)" }}
+            >
+              Get Started →
+            </motion.button>
+            <button
+              onClick={() => navigate("/login")}
+              className="font-condensed font-semibold tracking-[0.2em] text-base uppercase px-8 py-4 border border-white/15 text-foreground hover:border-white/40 transition-colors"
+            >
+              Log In
+            </button>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };
