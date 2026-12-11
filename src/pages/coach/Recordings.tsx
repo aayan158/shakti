@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { createJournalFromVideo } from "@/lib/opennote";
+import { analyzeSessionVideo, parseStoredTranscript } from "@/lib/sessionAnalysis";
 import { toast } from "sonner";
 
 interface Recording {
@@ -29,6 +29,7 @@ const CoachRecordings = () => {
   const [recordings, setRecordings] = useState<Recording[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<Record<string, "notes" | "transcript">>({});
   const [filterAthlete, setFilterAthlete] = useState("all");
   const [athletes, setAthletes] = useState<{ id: string; full_name: string }[]>([]);
   const [showUpload, setShowUpload] = useState(false);
@@ -129,17 +130,14 @@ const CoachRecordings = () => {
       const { error: uploadError } = await supabase.storage.from("videos").upload(path, file);
       if (uploadError) throw new Error("Failed to upload video to storage.");
 
-      setProcessingStep("Generating notes with Opennote AI...");
+      setProcessingStep("Transcribing audio with Deepgram...");
       let transcript: string | null = null;
       try {
-        const result = await createJournalFromVideo(file, title || file.name);
-        transcript = result.notes;
-        if (!transcript) {
-          console.warn("[Opennote] No notes in response:", result.raw);
-          toast.warning("Video saved but Opennote returned no notes. Check console for details.");
-        }
+        setProcessingStep("Analyzing session with AI...");
+        const result = await analyzeSessionVideo(file, title || file.name);
+        transcript = result.stored;
       } catch (err) {
-        console.error("[Opennote] Failed:", err);
+        console.error("[SessionAnalysis] Failed:", err);
         toast.warning(`Video saved but AI notes failed: ${err instanceof Error ? err.message : String(err)}`);
       }
 
@@ -349,18 +347,51 @@ const CoachRecordings = () => {
 
               {expandedId === r.id && (
                 <div className="px-4 pb-4 border-t border-border">
-                  {r.has_transcript && r.transcript ? (
-                    <div className="mt-4">
-                      <div className="flex items-center gap-2 mb-3">
-                        <FileText className="h-4 w-4 text-primary" />
-                        <p className="text-xs font-semibold text-primary uppercase tracking-wide">AI-Generated Notes</p>
-                        <span className="text-xs text-muted-foreground ml-auto">Powered by Opennote</span>
+                  {r.has_transcript && r.transcript ? (() => {
+                    const { notes, rawTranscript } = parseStoredTranscript(r.transcript);
+                    const tab = activeTab[r.id] ?? "notes";
+                    return (
+                      <div className="mt-4">
+                        {/* Tab bar */}
+                        <div className="flex items-center gap-1 mb-4">
+                          <button
+                            onClick={() => setActiveTab((prev) => ({ ...prev, [r.id]: "notes" }))}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                              tab === "notes"
+                                ? "bg-primary/20 text-primary"
+                                : "text-muted-foreground hover:text-foreground"
+                            }`}
+                          >
+                            <FileText className="h-3 w-3 inline mr-1.5" />AI Notes
+                          </button>
+                          {rawTranscript && (
+                            <button
+                              onClick={() => setActiveTab((prev) => ({ ...prev, [r.id]: "transcript" }))}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                                tab === "transcript"
+                                  ? "bg-primary/20 text-primary"
+                                  : "text-muted-foreground hover:text-foreground"
+                              }`}
+                            >
+                              Transcript
+                            </button>
+                          )}
+                          <span className="text-xs text-muted-foreground ml-auto">Powered by Opennote</span>
+                        </div>
+
+                        {tab === "notes" && (
+                          <div className="bg-muted/40 rounded-lg p-4 text-sm text-foreground leading-relaxed whitespace-pre-wrap">
+                            {notes}
+                          </div>
+                        )}
+                        {tab === "transcript" && rawTranscript && (
+                          <div className="bg-muted/20 rounded-lg p-4 text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                            {rawTranscript}
+                          </div>
+                        )}
                       </div>
-                      <div className="bg-muted/40 rounded-lg p-4 text-sm text-foreground leading-relaxed whitespace-pre-wrap">
-                        {r.transcript}
-                      </div>
-                    </div>
-                  ) : (
+                    );
+                  })() : (
                     <div className="mt-4 p-3 rounded-lg bg-muted/30 text-center">
                       <p className="text-xs text-muted-foreground">No AI notes available for this recording.</p>
                     </div>
