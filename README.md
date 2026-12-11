@@ -8,7 +8,7 @@
 
 An AI-powered strength coaching platform that connects athletes with their coaches. It analyzes lifting form from video in the browser, turns recorded sessions into coaching notes, and tracks progress over time.
 
-Built at **BISV Hacks** · [Devpost](https://devpost.com/software/shakti-u6j4qn)
+🏆 **1st Place at BISV Hacks** · [Devpost](https://devpost.com/software/shakti-u6j4qn)
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -123,4 +123,4 @@ npm test
 
 ## Team
 
-Built by **Aayan Singh**, **Dhruv Gupta**, **Akshith Vattem**, and **Shravan Paladugula** for BISV Hacks.
+Built by **Aayan Singh**, **Dhruv Gupta**, **Akshith Vattem**, and **Shravan Paladugula** for BISV Hacks, where it won 1st place.
